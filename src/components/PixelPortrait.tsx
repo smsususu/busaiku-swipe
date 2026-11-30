@@ -11,7 +11,7 @@ interface PixelPortraitProps {
 
 export function PixelPortrait({
   genes,
-  size = 192,
+  size = 384,
   className = '',
   label,
 }: PixelPortraitProps) {
