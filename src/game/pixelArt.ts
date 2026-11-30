@@ -446,6 +446,20 @@ function drawAttractiveOrGoldPortrait(
     px(21, 9, '#FFE4E6');
   }
 
+  // Josou tells: faint beard shadow on the jaw, an Adam's apple and a
+  // slightly thicker neck — visible only if you look closely.
+  if (genes.isJosou) {
+    for (let x = 12; x <= 19; x += 2) {
+      px(x, 21, 'rgba(87,83,78,0.5)');
+      px(x + 1, 22, 'rgba(87,83,78,0.4)');
+    }
+    px(15, 20, 'rgba(87,83,78,0.45)');
+    px(16, 20, 'rgba(87,83,78,0.45)');
+    // Adam's apple on the neck
+    rect(15, 22, 2, 1, skinShade);
+    px(15, 23, skinShade);
+  }
+
   // Sparkles!
   if (isGold) {
     const s = tick % 2 === 0;
@@ -702,6 +716,16 @@ function drawUglyOrGemPortrait(
     rect(20, 7, 5, 9, hairDark);
     rect(10, 6, 3, 2, hairMid);
     rect(19, 6, 3, 2, hairMid);
+  }
+
+  // Messy long side hair for female ugly/gem faces (bedhead strands)
+  if (genes.gender === 'female') {
+    rect(6, 10, 2, 13, hairMid);
+    rect(24, 10, 2, 13, hairMid);
+    px(6, 23, hairDark);
+    px(25, 23, hairDark);
+    px(7, 22, hairDark);
+    px(24, 22, hairDark);
   }
 
   // Comedic accessories (mole with hair, bottle glasses, band-aid, pimple, sweat)
