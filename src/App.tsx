@@ -16,6 +16,7 @@ import {
   saveBestRecordIfHigher,
 } from './game/rules';
 import { sound } from './game/sound';
+import { initAnalytics, trackEvent } from './analytics';
 import {
   BestRecord,
   GameOverReason,
@@ -90,8 +91,19 @@ export default function App() {
     document.body.dataset.state = phase;
   }, [phase]);
 
+  // Google Analytics (no-op until VITE_GA_ID is set at build time)
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
   const finishGame = useCallback((reason: GameOverReason) => {
     if (phaseRef.current === 'gameover') return;
+    trackEvent('game_end', {
+      game: 'busaiku-swipe',
+      score: scoreRef.current,
+      reason,
+      max_combo: maxComboRef.current,
+    });
     if (exitTimeoutRef.current !== null) {
       window.clearTimeout(exitTimeoutRef.current);
       exitTimeoutRef.current = null;
@@ -162,6 +174,7 @@ export default function App() {
     document.body.dataset.state = 'playing';
     setPhase('playing');
     sound.playStart();
+    trackEvent('game_start', { game: 'busaiku-swipe' });
   }, []);
 
   // Support ?autostart=1 for automated testing and instant play
