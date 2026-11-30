@@ -23,7 +23,7 @@ function createSampleFaces(): SampleSlot[] {
     {
       archetype: 'ugly',
       caption: '残念枠',
-      genes: generateFaceGenes('ugly', 'male'),
+      genes: generateFaceGenes('ugly', 'female'),
     },
     {
       archetype: 'attractive',
@@ -38,7 +38,7 @@ function createSampleFaces(): SampleSlot[] {
     {
       archetype: 'gold',
       caption: '黄金枠',
-      genes: generateFaceGenes('gold', 'male'),
+      genes: generateFaceGenes('gold', 'female'),
     },
   ];
 }
@@ -60,7 +60,7 @@ export function TitleScreen({
       {/* Top utility row */}
       <div className="flex items-center justify-between shrink-0">
         <span className="text-xs font-bold text-[#78716C]">
-          架空ドット絵恋活スコアアタック
+          男性向け・架空ドット絵恋活スコアアタック
         </span>
         <button
           type="button"
@@ -104,7 +104,7 @@ export function TitleScreen({
               >
                 <PixelPortrait
                   genes={slot.genes}
-                  size={96}
+                  size={192}
                   label={`${slot.caption}のドット絵サンプル`}
                   className="w-full aspect-square rounded-xl"
                 />
@@ -136,7 +136,7 @@ export function TitleScreen({
                 02.
               </span>
               <span>
-                顔に騙されるな！<strong className="text-[#1C1917]">一言コメント</strong>で地雷と隠れ逸材を見抜け
+                顔に騙されるな！<strong className="text-[#1C1917]">一言コメント</strong>で地雷・隠れ逸材・女装男子を見抜け
               </span>
             </li>
             <li className="flex items-start gap-2">
