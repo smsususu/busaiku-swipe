@@ -9,7 +9,6 @@ import {
   GEM_OCCUPATIONS,
   GOLD_HOBBIES,
   GOLD_OCCUPATIONS,
-  MALE_GIVEN_NAMES,
   NORMAL_HOBBIES,
   NORMAL_OCCUPATIONS,
   RANKS,
@@ -46,6 +45,7 @@ export function getCorrectDirection(archetype: Archetype): SwipeDirection {
   switch (archetype) {
     case 'ugly':
     case 'mine':
+    case 'josou':
       return 'left';
     case 'attractive':
     case 'gem':
@@ -61,16 +61,17 @@ export function getCorrectDirection(archetype: Archetype): SwipeDirection {
  */
 export function getArchetypeWeights(elapsedSec: number): Record<Archetype, number> {
   const progress = Math.max(0, Math.min(1, elapsedSec / GAME_DURATION_SEC));
-  // Start: ugly 30, attractive 30, mine 18, gem 16, gold 3, cat 3 (sum 100)
-  // End:   ugly 20, attractive 20, mine 28, gem 26, gold 3, cat 3 (sum 100)
-  const shift = 10 * progress;
+  // Start: ugly 28, attractive 28, mine 17, gem 16, gold 3, cat 3, josou 5 (sum 100)
+  // End:   ugly 20, attractive 20, mine 25, gem 24, gold 3, cat 3, josou 5 (sum 100)
+  const shift = 8 * progress;
   return {
-    ugly: 30 - shift,
-    attractive: 30 - shift,
-    mine: 18 + shift,
+    ugly: 28 - shift,
+    attractive: 28 - shift,
+    mine: 17 + shift,
     gem: 16 + shift,
     gold: 3,
     cat: 3,
+    josou: 5,
   };
 }
 
@@ -78,7 +79,7 @@ export function pickArchetype(elapsedSec: number, rng: Rng = Math.random): Arche
   const weights = getArchetypeWeights(elapsedSec);
   const roll = rng() * 100;
   let acc = 0;
-  const order: Archetype[] = ['ugly', 'attractive', 'mine', 'gem', 'gold', 'cat'];
+  const order: Archetype[] = ['ugly', 'attractive', 'mine', 'gem', 'gold', 'cat', 'josou'];
   for (const key of order) {
     acc += weights[key];
     if (roll < acc) return key;
@@ -244,7 +245,8 @@ export function pickCommentary(
 export function generateFaceGenes(
   archetype: Archetype,
   gender: Gender,
-  rng: Rng = Math.random
+  rng: Rng = Math.random,
+  isJosou = false
 ): FaceGenes {
   const visualTier =
     archetype === 'gold'
@@ -274,6 +276,7 @@ export function generateFaceGenes(
     bgIdx: rInt(6),
     catCoatIdx: rInt(6),
     catCollarIdx: rInt(5),
+    isJosou,
   };
 }
 
@@ -285,18 +288,17 @@ export function generateProfileCard(
   forcedArchetype?: Archetype
 ): ProfileCard {
   const archetype = forcedArchetype ?? pickArchetype(elapsedSec, rng);
+  // Male-player premise: human cards are women, except the rare josou
+  // (cross-dressing man) dud. Josou faces are drawn as female.
   const gender: Gender =
-    archetype === 'cat' ? 'cat' : rng() < 0.5 ? 'male' : 'female';
+    archetype === 'cat' ? 'cat' : archetype === 'josou' ? 'male' : 'female';
 
   let name: string;
   if (archetype === 'cat') {
     name = pick(CAT_NAMES, rng);
   } else {
     const family = pick(FAMILY_NAMES, rng);
-    const given =
-      gender === 'male'
-        ? pick(MALE_GIVEN_NAMES, rng)
-        : pick(FEMALE_GIVEN_NAMES, rng);
+    const given = pick(FEMALE_GIVEN_NAMES, rng);
     name = `${family} ${given}`;
   }
 
@@ -323,7 +325,12 @@ export function generateProfileCard(
   }
 
   const comment = pick(COMMENTS_BY_ARCHETYPE[archetype], rng);
-  const face = generateFaceGenes(archetype, gender, rng);
+  const face = generateFaceGenes(
+    archetype,
+    archetype === 'josou' ? 'female' : gender,
+    rng,
+    archetype === 'josou'
+  );
 
   return {
     id: `card_${cardSeq++}_${face.seed}`,
