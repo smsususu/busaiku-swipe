@@ -89,12 +89,13 @@ test('dynamic archetype weights sum to 100 and increase mine & gem over time', (
   assert.equal(sum(mid), 100);
   assert.equal(sum(end), 100);
 
-  assert.equal(start.ugly, 30);
-  assert.equal(start.attractive, 30);
-  assert.equal(start.mine, 18);
+  assert.equal(start.ugly, 28);
+  assert.equal(start.attractive, 28);
+  assert.equal(start.mine, 17);
   assert.equal(start.gem, 16);
   assert.equal(start.gold, 3);
   assert.equal(start.cat, 3);
+  assert.equal(start.josou, 5);
 
   assert.ok(end.mine > start.mine, 'mine weight should increase over time');
   assert.ok(end.gem > start.gem, 'gem weight should increase over time');
