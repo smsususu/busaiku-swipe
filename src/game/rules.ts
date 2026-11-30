@@ -1,1 +1,398 @@
-aW1wb3J0IHsKICBDQVRfSE9CQklFUywKICBDQVRfTkFNRVMsCiAgQ0FUX09DQ1VQQVRJT05TLAogIENPTU1FTlRTX0JZX0FSQ0hFVFlQRSwKICBDT01NRU5UQVJZX0xJTkVTLAogIEZBTUlMWV9OQU1FUywKICBGRU1BTEVfR0lWRU5fTkFNRVMsCiAgR0VNX09DQ1VQQVRJT05TLAogIEdPTERfSE9CQklFUywKICBHT0xEX09DQ1VQQVRJT05TLAogIE5PUk1BTF9IT0JCSUVTLAogIE5PUk1BTF9PQ0NVUEFUSU9OUywKICBSQU5LUywKICBVR0xZX0hPQkJJRVMsCiAgVUdMWV9PQ0NVUEFUSU9OUywKfSBmcm9tICcuL2RhdGEnOwppbXBvcnQgewogIEFyY2hldHlwZSwKICBCZXN0UmVjb3JkLAogIENvbW1lbnRhcnlTY2VuZSwKICBGYWNlR2VuZXMsCiAgR2VuZGVyLAogIEp1ZGdlSW5wdXQsCiAgSnVkZ2VSZXN1bHQsCiAgUHJvZmlsZUNhcmQsCiAgUmFua0luZm8sCiAgU3dpcGVEaXJlY3Rpb24sCn0gZnJvbSAnLi90eXBlcyc7CgpleHBvcnQgY29uc3QgR0FNRV9EVVJBVElPTl9TRUMgPSA2MDsKZXhwb3J0IGNvbnN0IE1BWF9IRUFSVFMgPSAzOwpleHBvcnQgY29uc3QgTUlTU19USU1FX1BFTkFMVFlfU0VDID0gMzsKZXhwb3J0IGNvbnN0IEdPTERfVElNRV9CT05VU19TRUMgPSAzOwpleHBvcnQgY29uc3QgR09MRF9CQVNFX1BPSU5UUyA9IDEwMDA7CmV4cG9ydCBjb25zdCBOT1JNQUxfQkFTRV9QT0lOVFMgPSAxMDA7CmV4cG9ydCBjb25zdCBNQVhfU1BFRURfQk9OVVMgPSA1MDsKZXhwb3J0IGNvbnN0IEZFVkVSX0RVUkFUSU9OX1NFQyA9IDU7CmV4cG9ydCBjb25zdCBGRVZFUl9DT01CT19TVEVQID0gMTA7CmV4cG9ydCBjb25zdCBCRVNUX1JFQ09SRF9TVE9SQUdFX0tFWSA9ICdidXNhaWt1X3N3aXBlX2Jlc3RfdjEnOwoKZXhwb3J0IHR5cGUgUm5nID0gKCkgPT4gbnVtYmVyOwoKZXhwb3J0IGZ1bmN0aW9uIGdldENvcnJlY3REaXJlY3Rpb24oYXJjaGV0eXBlOiBBcmNoZXR5cGUpOiBTd2lwZURpcmVjdGlvbiB7CiAgc3dpdGNoIChhcmNoZXR5cGUpIHsKICAgIGNhc2UgJ3VnbHknOgogICAgY2FzZSAnbWluZSc6CiAgICBjYXNlICdqb3NvdSc6CiAgICAgIHJldHVybiAnbGVmdCc7CiAgICBjYXNlICdhdHRyYWN0aXZlJzoKICAgIGNhc2UgJ2dlbSc6CiAgICBjYXNlICdnb2xkJzoKICAgIGNhc2UgJ2NhdCc6CiAgICAgIHJldHVybiAncmlnaHQnOwogIH0KfQoKLyoqCiAqIFJldHVybnMgYXJjaGV0eXBlIHNwYXduIHdlaWdodHMgc3VtbWluZyB0byAxMDAuCiAqIEFzIHRpbWUgZWxhcHNlcyAocHJvZ3Jlc3MgMCAtPiAxKSwgbWluZSBhbmQgZ2VtIGluY3JlYXNlIHdoaWxlIHVnbHkgYW5kIGF0dHJhY3RpdmUgZGVjcmVhc2UuCiAqLwpleHBvcnQgZnVuY3Rpb24gZ2V0QXJjaGV0eXBlV2VpZ2h0cyhlbGFwc2VkU2VjOiBudW1iZXIpOiBSZWNvcmQ8QXJjaGV0eXBlLCBudW1iZXI+IHsKICBjb25zdCBwcm9ncmVzcyA9IE1hdGgubWF4KDAsIE1hdGgubWluKDEsIGVsYXBzZWRTZWMgLyBHQU1FX0RVUkFUSU9OX1NFQykpOwogIC8vIFN0YXJ0OiB1Z2x5IDI4LCBhdHRyYWN0aXZlIDI4LCBtaW5lIDE3LCBnZW0gMTYsIGdvbGQgMywgY2F0IDMsIGpvc291IDUgKHN1bSAxMDApCiAgLy8gRW5kOiAgIHVnbHkgMjAsIGF0dHJhY3RpdmUgMjAsIG1pbmUgMjUsIGdlbSAyNCwgZ29sZCAzLCBjYXQgMywgam9zb3UgNSAoc3VtIDEwMCkKICBjb25zdCBzaGlmdCA9IDggKiBwcm9ncmVzczsKICByZXR1cm4gewogICAgdWdseTogMjggLSBzaGlmdCwKICAgIGF0dHJhY3RpdmU6IDI4IC0gc2hpZnQsCiAgICBtaW5lOiAxNyArIHNoaWZ0LAogICAgZ2VtOiAxNiArIHNoaWZ0LAogICAgZ29sZDogMywKICAgIGNhdDogMywKICAgIGpvc291OiA1LAogIH07Cn0KCmV4cG9ydCBmdW5jdGlvbiBwaWNrQXJjaGV0eXBlKGVsYXBzZWRTZWM6IG51bWJlciwgcm5nOiBSbmcgPSBNYXRoLnJhbmRvbSk6IEFyY2hldHlwZSB7CiAgY29uc3Qgd2VpZ2h0cyA9IGdldEFyY2hldHlwZVdlaWdodHMoZWxhcHNlZFNlYyk7CiAgY29uc3Qgcm9sbCA9IHJuZygpICogMTAwOwogIGxldCBhY2MgPSAwOwogIGNvbnN0IG9yZGVyOiBBcmNoZXR5cGVbXSA9IFsndWdseScsICdhdHRyYWN0aXZlJywgJ21pbmUnLCAnZ2VtJywgJ2dvbGQnLCAnY2F0JywgJ2pvc291J107CiAgZm9yIChjb25zdCBrZXkgb2Ygb3JkZXIpIHsKICAgIGFjYyArPSB3ZWlnaHRzW2tleV07CiAgICBpZiAocm9sbCA8IGFjYykgcmV0dXJuIGtleTsKICB9CiAgcmV0dXJuICdhdHRyYWN0aXZlJzsKfQoKZXhwb3J0IGZ1bmN0aW9uIGdldENvbWJvTXVsdGlwbGllcihjb21ibzogbnVtYmVyKTogbnVtYmVyIHsKICBpZiAoY29tYm8gPD0gMCkgcmV0dXJuIDEuMDsKICBjb25zdCBzdGVwcyA9IE1hdGguZmxvb3IoY29tYm8gLyAxMCk7CiAgcmV0dXJuIE1hdGgubWluKDMuMCwgMS4wICsgc3RlcHMgKiAwLjUpOwp9CgpleHBvcnQgZnVuY3Rpb24gY2FsY3VsYXRlU3BlZWRCb251cyhkZWNpc2lvbk1zOiBudW1iZXIpOiBudW1iZXIgewogIGlmIChkZWNpc2lvbk1zIDw9IDcwMCkgcmV0dXJuIE1BWF9TUEVFRF9CT05VUzsKICBpZiAoZGVjaXNpb25NcyA+PSAzNzAwKSByZXR1cm4gMDsKICBjb25zdCByYXRpbyA9IDEgLSAoZGVjaXNpb25NcyAtIDcwMCkgLyAzMDAwOwogIHJldHVybiBNYXRoLnJvdW5kKE1BWF9TUEVFRF9CT05VUyAqIE1hdGgubWF4KDAsIE1hdGgubWluKDEsIHJhdGlvKSkpOwp9CgpleHBvcnQgZnVuY3Rpb24gZ2V0Q29tbWVudGFyeVNjZW5lKAogIGFyY2hldHlwZTogQXJjaGV0eXBlLAogIGlzQ29ycmVjdDogYm9vbGVhbiwKICBmZXZlclRyaWdnZXJlZDogYm9vbGVhbgopOiBDb21tZW50YXJ5U2NlbmUgewogIGlmIChpc0NvcnJlY3QgJiYgZmV2ZXJUcmlnZ2VyZWQgJiYgYXJjaGV0eXBlICE9PSAnZ29sZCcpIHsKICAgIHJldHVybiAnZmV2ZXJfc3RhcnQnOwogIH0KICBjb25zdCBwcmVmaXggPSBpc0NvcnJlY3QgPyAnY29ycmVjdCcgOiAnbWlzcyc7CiAgcmV0dXJuIGAke3ByZWZpeH1fJHthcmNoZXR5cGV9YCBhcyBDb21tZW50YXJ5U2NlbmU7Cn0KCmV4cG9ydCBmdW5jdGlvbiBldmFsdWF0ZURlY2lzaW9uKGlucHV0OiBKdWRnZUlucHV0KTogSnVkZ2VSZXN1bHQgewogIGNvbnN0IHsKICAgIGNhcmQsCiAgICBkaXJlY3Rpb24sCiAgICBkZWNpc2lvbk1zLAogICAgY3VycmVudFNjb3JlLAogICAgY3VycmVudENvbWJvLAogICAgbWF4Q29tYm8sCiAgICBoZWFydHMsCiAgICB0aW1lTGVmdCwKICAgIGZldmVyUmVtYWluaW5nLAogIH0gPSBpbnB1dDsKCiAgY29uc3QgaXNDb3JyZWN0ID0gZGlyZWN0aW9uID09PSBjYXJkLmNvcnJlY3REaXJlY3Rpb247CgogIGlmIChpc0NvcnJlY3QpIHsKICAgIGNvbnN0IG5ld0NvbWJvID0gY3VycmVudENvbWJvICsgMTsKICAgIGNvbnN0IG5ld01heENvbWJvID0gTWF0aC5tYXgobWF4Q29tYm8sIG5ld0NvbWJvKTsKICAgIGNvbnN0IGZldmVyVHJpZ2dlcmVkID0gbmV3Q29tYm8gPiAwICYmIG5ld0NvbWJvICUgRkVWRVJfQ09NQk9fU1RFUCA9PT0gMDsKICAgIGNvbnN0IG5ld0ZldmVyUmVtYWluaW5nID0gZmV2ZXJUcmlnZ2VyZWQgPyBGRVZFUl9EVVJBVElPTl9TRUMgOiBmZXZlclJlbWFpbmluZzsKICAgIGNvbnN0IGlzRmV2ZXJBY3RpdmUgPSBmZXZlclRyaWdnZXJlZCB8fCBmZXZlclJlbWFpbmluZyA+IDA7CiAgICBjb25zdCBmZXZlck11bHRpcGxpZXIgPSBpc0ZldmVyQWN0aXZlID8gMiA6IDE7CiAgICBjb25zdCBjb21ib011bHRpcGxpZXIgPSBnZXRDb21ib011bHRpcGxpZXIobmV3Q29tYm8pOwoKICAgIGxldCBiYXNlUG9pbnRzID0gMDsKICAgIGxldCBzcGVlZEJvbnVzID0gMDsKICAgIGxldCBwb2ludHNFYXJuZWQgPSAwOwogICAgbGV0IHRpbWVEZWx0YSA9IDA7CgogICAgaWYgKGNhcmQuYXJjaGV0eXBlID09PSAnZ29sZCcpIHsKICAgICAgYmFzZVBvaW50cyA9IEdPTERfQkFTRV9QT0lOVFM7CiAgICAgIHNwZWVkQm9udXMgPSBjYWxjdWxhdGVTcGVlZEJvbnVzKGRlY2lzaW9uTXMpOwogICAgICBwb2ludHNFYXJuZWQgPSBNYXRoLnJvdW5kKChiYXNlUG9pbnRzICsgc3BlZWRCb251cykgKiBmZXZlck11bHRpcGxpZXIpOwogICAgICB0aW1lRGVsdGEgPSBHT0xEX1RJTUVfQk9OVVNfU0VDOwogICAgfSBlbHNlIHsKICAgICAgYmFzZVBvaW50cyA9IE1hdGgucm91bmQoTk9STUFMX0JBU0VfUE9JTlRTICogY29tYm9NdWx0aXBsaWVyKTsKICAgICAgc3BlZWRCb251cyA9IGNhbGN1bGF0ZVNwZWVkQm9udXMoZGVjaXNpb25Ncyk7CiAgICAgIHBvaW50c0Vhcm5lZCA9IE1hdGgucm91bmQoKGJhc2VQb2ludHMgKyBzcGVlZEJvbnVzKSAqIGZldmVyTXVsdGlwbGllcik7CiAgICB9CgogICAgY29uc3QgbmV3VGltZUxlZnQgPSBNYXRoLm1heCgwLCB0aW1lTGVmdCArIHRpbWVEZWx0YSk7CiAgICBjb25zdCBjb21tZW50YXJ5U2NlbmUgPSBnZXRDb21tZW50YXJ5U2NlbmUoY2FyZC5hcmNoZXR5cGUsIHRydWUsIGZldmVyVHJpZ2dlcmVkKTsKCiAgICByZXR1cm4gewogICAgICBpc0NvcnJlY3Q6IHRydWUsCiAgICAgIHBvaW50c0Vhcm5lZCwKICAgICAgYmFzZVBvaW50cywKICAgICAgc3BlZWRCb251cywKICAgICAgY29tYm9NdWx0aXBsaWVyLAogICAgICBmZXZlck11bHRpcGxpZXIsCiAgICAgIG5ld1Njb3JlOiBjdXJyZW50U2NvcmUgKyBwb2ludHNFYXJuZWQsCiAgICAgIG5ld0NvbWJvLAogICAgICBuZXdNYXhDb21ibywKICAgICAgbmV3SGVhcnRzOiBoZWFydHMsCiAgICAgIG5ld1RpbWVMZWZ0LAogICAgICB0aW1lRGVsdGEsCiAgICAgIGZldmVyVHJpZ2dlcmVkLAogICAgICBuZXdGZXZlclJlbWFpbmluZywKICAgICAgY29tbWVudGFyeVNjZW5lLAogICAgICBpc0dhbWVPdmVyOiBmYWxzZSwKICAgICAgZ2FtZU92ZXJSZWFzb246IG51bGwsCiAgICB9OwogIH0KCiAgLy8gTWlzcyBwYXRoCiAgY29uc3QgbmV3SGVhcnRzID0gTWF0aC5tYXgoMCwgaGVhcnRzIC0gMSk7CiAgY29uc3QgbmV3VGltZUxlZnQgPSBNYXRoLm1heCgwLCB0aW1lTGVmdCAtIE1JU1NfVElNRV9QRU5BTFRZX1NFQyk7CiAgY29uc3QgaXNHYW1lT3ZlciA9IG5ld0hlYXJ0cyA8PSAwIHx8IG5ld1RpbWVMZWZ0IDw9IDA7CiAgY29uc3QgZ2FtZU92ZXJSZWFzb24gPQogICAgbmV3SGVhcnRzIDw9IDAgPyAnaGVhcnRzJyA6IG5ld1RpbWVMZWZ0IDw9IDAgPyAndGltZXVwJyA6IG51bGw7CiAgY29uc3QgY29tbWVudGFyeVNjZW5lID0gZ2V0Q29tbWVudGFyeVNjZW5lKGNhcmQuYXJjaGV0eXBlLCBmYWxzZSwgZmFsc2UpOwoKICByZXR1cm4gewogICAgaXNDb3JyZWN0OiBmYWxzZSwKICAgIHBvaW50c0Vhcm5lZDogMCwKICAgIGJhc2VQb2ludHM6IDAsCiAgICBzcGVlZEJvbnVzOiAwLAogICAgY29tYm9NdWx0aXBsaWVyOiAxLjAsCiAgICBmZXZlck11bHRpcGxpZXI6IDEsCiAgICBuZXdTY29yZTogY3VycmVudFNjb3JlLAogICAgbmV3Q29tYm86IDAsCiAgICBuZXdNYXhDb21ibzogbWF4Q29tYm8sCiAgICBuZXdIZWFydHMsCiAgICBuZXdUaW1lTGVmdCwKICAgIHRpbWVEZWx0YTogLU1JU1NfVElNRV9QRU5BTFRZX1NFQywKICAgIGZldmVyVHJpZ2dlcmVkOiBmYWxzZSwKICAgIG5ld0ZldmVyUmVtYWluaW5nOiBmZXZlclJlbWFpbmluZywKICAgIGNvbW1lbnRhcnlTY2VuZSwKICAgIGlzR2FtZU92ZXIsCiAgICBnYW1lT3ZlclJlYXNvbiwKICB9Owp9CgpleHBvcnQgZnVuY3Rpb24gZ2V0UmFua0ZvclNjb3JlKHNjb3JlOiBudW1iZXIpOiBSYW5rSW5mbyB7CiAgZm9yIChjb25zdCByYW5rIG9mIFJBTktTKSB7CiAgICBpZiAoc2NvcmUgPj0gcmFuay5taW5TY29yZSkgcmV0dXJuIHJhbms7CiAgfQogIHJldHVybiBSQU5LU1tSQU5LUy5sZW5ndGggLSAxXTsKfQoKZXhwb3J0IGZ1bmN0aW9uIGJ1aWxkWFNoYXJlVGV4dChzY29yZTogbnVtYmVyLCByYW5rOiBSYW5rSW5mbyk6IHN0cmluZyB7CiAgY29uc3QgZm9ybWF0dGVkU2NvcmUgPSBzY29yZS50b0xvY2FsZVN0cmluZygnamEtSlAnKTsKICBjb25zdCBmdWxsID0gYOOAjuODluOCteOCpOOCr+ODu+OCueODr+OCpOODl+OAj+OBpyR7Zm9ybWF0dGVkU2NvcmV954K577yB44Op44Oz44KvJHtyYW5rLmlkfeOAjCR7cmFuay50aXRsZX3jgI3jgpLnjbLlvpfvvIHlnLDpm7fjgpLpgb/jgZHjgabpgLjmnZDjgpLmjqLjgZsgI+ODluOCteOCpOOCr+OCueODr+OCpOODl2A7CiAgaWYgKGZ1bGwubGVuZ3RoIDw9IDEwMCkgcmV0dXJuIGZ1bGw7CiAgcmV0dXJuIGDjgI7jg5bjgrXjgqTjgq/jg7vjgrnjg6/jgqTjg5fjgI8ke2Zvcm1hdHRlZFNjb3JlfeeCue+8geODqeODs+OCryR7cmFuay5pZH3jgIwke3JhbmsudGl0bGV944CNICPjg5bjgrXjgqTjgq/jgrnjg6/jgqTjg5dgLnNsaWNlKDAsIDEwMCk7Cn0KCmV4cG9ydCBmdW5jdGlvbiBidWlsZFhTaGFyZVVybChzY29yZTogbnVtYmVyLCByYW5rOiBSYW5rSW5mbyk6IHN0cmluZyB7CiAgY29uc3QgdGV4dCA9IGJ1aWxkWFNoYXJlVGV4dChzY29yZSwgcmFuayk7CiAgcmV0dXJuIGBodHRwczovL3R3aXR0ZXIuY29tL2ludGVudC90d2VldD90ZXh0PSR7ZW5jb2RlVVJJQ29tcG9uZW50KHRleHQpfWA7Cn0KCmZ1bmN0aW9uIHBpY2s8VD4oYXJyOiByZWFkb25seSBUW10sIHJuZzogUm5nKTogVCB7CiAgcmV0dXJuIGFycltNYXRoLmZsb29yKHJuZygpICogYXJyLmxlbmd0aCkgJSBhcnIubGVuZ3RoXTsKfQoKZXhwb3J0IGZ1bmN0aW9uIHBpY2tDb21tZW50YXJ5KAogIHNjZW5lOiBDb21tZW50YXJ5U2NlbmUsCiAgcm5nOiBSbmcgPSBNYXRoLnJhbmRvbSwKICBhdm9pZD86IHN0cmluZwopOiBzdHJpbmcgewogIGNvbnN0IHBvb2wgPSBDT01NRU5UQVJZX0xJTkVTW3NjZW5lXTsKICBpZiAocG9vbC5sZW5ndGggPD0gMSkgcmV0dXJuIHBvb2xbMF07CiAgbGV0IGNob2ljZSA9IHBpY2socG9vbCwgcm5nKTsKICBpZiAoYXZvaWQgJiYgY2hvaWNlID09PSBhdm9pZCkgewogICAgY2hvaWNlID0gcG9vbFsocG9vbC5pbmRleE9mKGNob2ljZSkgKyAxKSAlIHBvb2wubGVuZ3RoXTsKICB9CiAgcmV0dXJuIGNob2ljZTsKfQoKZXhwb3J0IGZ1bmN0aW9uIGdlbmVyYXRlRmFjZUdlbmVzKAogIGFyY2hldHlwZTogQXJjaGV0eXBlLAogIGdlbmRlcjogR2VuZGVyLAogIHJuZzogUm5nID0gTWF0aC5yYW5kb20sCiAgaXNKb3NvdSA9IGZhbHNlCik6IEZhY2VHZW5lcyB7CiAgY29uc3QgdmlzdWFsVGllciA9CiAgICBhcmNoZXR5cGUgPT09ICdnb2xkJwogICAgICA/ICdnb2xkJwogICAgICA6IGFyY2hldHlwZSA9PT0gJ2NhdCcKICAgICAgICA/ICdjYXQnCiAgICAgICAgOiBhcmNoZXR5cGUgPT09ICd1Z2x5JyB8fCBhcmNoZXR5cGUgPT09ICdnZW0nCiAgICAgICAgICA/ICd1Z2x5JwogICAgICAgICAgOiAnYXR0cmFjdGl2ZSc7CgogIGNvbnN0IHJJbnQgPSAobjogbnVtYmVyKSA9PiBNYXRoLmZsb29yKHJuZygpICogbik7CiAgcmV0dXJuIHsKICAgIHNlZWQ6IE1hdGguZmxvb3Iocm5nKCkgKiAxXzAwMF8wMDApLAogICAgYXJjaGV0eXBlLAogICAgZ2VuZGVyLAogICAgdmlzdWFsVGllciwKICAgIHNraW5JZHg6IHJJbnQoNiksCiAgICBoYWlyU3R5bGVJZHg6IHJJbnQoOCksCiAgICBoYWlyQ29sb3JJZHg6IHJJbnQoNyksCiAgICBleWVJZHg6IHJJbnQoNyksCiAgICBicm93SWR4OiBySW50KDYpLAogICAgbm9zZUlkeDogckludCg1KSwKICAgIG1vdXRoSWR4OiBySW50KDcpLAogICAgaGVhZFNoYXBlSWR4OiBySW50KDUpLAogICAgYWNjZXNzb3J5SWR4OiBySW50KDgpLAogICAgb3V0Zml0Q29sb3JJZHg6IHJJbnQoOCksCiAgICBiZ0lkeDogckludCg2KSwKICAgIGNhdENvYXRJZHg6IHJJbnQoNiksCiAgICBjYXRDb2xsYXJJZHg6IHJJbnQoNSksCiAgICBpc0pvc291LAogIH07Cn0KCmxldCBjYXJkU2VxID0gMTsKCmV4cG9ydCBmdW5jdGlvbiBnZW5lcmF0ZVByb2ZpbGVDYXJkKAogIGVsYXBzZWRTZWM6IG51bWJlciwKICBybmc6IFJuZyA9IE1hdGgucmFuZG9tLAogIGZvcmNlZEFyY2hldHlwZT86IEFyY2hldHlwZSwKICBhdm9pZE5hbWVzPzogUmVhZG9ubHlTZXQ8c3RyaW5nPgopOiBQcm9maWxlQ2FyZCB7CiAgY29uc3QgYXJjaGV0eXBlID0gZm9yY2VkQXJjaGV0eXBlID8/IHBpY2tBcmNoZXR5cGUoZWxhcHNlZFNlYywgcm5nKTsKICAvLyBNYWxlLXBsYXllciBwcmVtaXNlOiBodW1hbiBjYXJkcyBhcmUgd29tZW4sIGV4Y2VwdCB0aGUgcmFyZSBqb3NvdQogIC8vIChjcm9zcy1kcmVzc2luZyBtYW4pIGR1ZC4gSm9zb3UgZmFjZXMgYXJlIGRyYXduIGFzIGZlbWFsZS4KICBjb25zdCBnZW5kZXI6IEdlbmRlciA9CiAgICBhcmNoZXR5cGUgPT09ICdjYXQnID8gJ2NhdCcgOiBhcmNoZXR5cGUgPT09ICdqb3NvdScgPyAnbWFsZScgOiAnZmVtYWxlJzsKCiAgLy8gQXZvaWQgcmVwZWF0aW5nIHRoZSBzYW1lIGZ1bGwgbmFtZSBiYWNrLXRvLWJhY2sgd2l0aGluIGEgcnVuLgogIGxldCBuYW1lID0gJyc7CiAgZm9yIChsZXQgYXR0ZW1wdCA9IDA7IGF0dGVtcHQgPCA2OyBhdHRlbXB0KyspIHsKICAgIGlmIChhcmNoZXR5cGUgPT09ICdjYXQnKSB7CiAgICAgIG5hbWUgPSBwaWNrKENBVF9OQU1FUywgcm5nKTsKICAgIH0gZWxzZSB7CiAgICAgIGNvbnN0IGZhbWlseSA9IHBpY2soRkFNSUxZX05BTUVTLCBybmcpOwogICAgICBjb25zdCBnaXZlbiA9IHBpY2soRkVNQUxFX0dJVkVOX05BTUVTLCBybmcpOwogICAgICBuYW1lID0gYCR7ZmFtaWx5fSAke2dpdmVufWA7CiAgICB9CiAgICBpZiAoIWF2b2lkTmFtZXMgfHwgIWF2b2lkTmFtZXMuaGFzKG5hbWUpKSBicmVhazsKICB9CgogIGNvbnN0IGFnZSA9IDIwICsgTWF0aC5mbG9vcihybmcoKSAqIDIwKTsgLy8gMjAuLjM5IGluY2x1c2l2ZQoKICBsZXQgb2NjdXBhdGlvbjogc3RyaW5nOwogIGxldCBob2JieTogc3RyaW5nOwogIGlmIChhcmNoZXR5cGUgPT09ICdjYXQnKSB7CiAgICBvY2N1cGF0aW9uID0gcGljayhDQVRfT0NDVVBBVElPTlMsIHJuZyk7CiAgICBob2JieSA9IHBpY2soQ0FUX0hPQkJJRVMsIHJuZyk7CiAgfSBlbHNlIGlmIChhcmNoZXR5cGUgPT09ICdnb2xkJykgewogICAgb2NjdXBhdGlvbiA9IHBpY2soR09MRF9PQ0NVUEFUSU9OUywgcm5nKTsKICAgIGhvYmJ5ID0gcGljayhHT0xEX0hPQkJJRVMsIHJuZyk7CiAgfSBlbHNlIGlmIChhcmNoZXR5cGUgPT09ICd1Z2x5JykgewogICAgb2NjdXBhdGlvbiA9IHBpY2soVUdMWV9PQ0NVUEFUSU9OUywgcm5nKTsKICAgIGhvYmJ5ID0gcGljayhVR0xZX0hPQkJJRVMsIHJuZyk7CiAgfSBlbHNlIGlmIChhcmNoZXR5cGUgPT09ICdnZW0nKSB7CiAgICBvY2N1cGF0aW9uID0gcGljayhHRU1fT0NDVVBBVElPTlMsIHJuZyk7CiAgICBob2JieSA9IHBpY2soTk9STUFMX0hPQkJJRVMsIHJuZyk7CiAgfSBlbHNlIHsKICAgIC8vIGF0dHJhY3RpdmUgJiBtaW5lIHNoYXJlIG5vcm1hbCBvY2N1cGF0aW9ucyAmIGhvYmJpZXMgc28gcGxheWVyIHJlYWRzIG9uZS1saW5lcgogICAgb2NjdXBhdGlvbiA9IHBpY2soTk9STUFMX09DQ1VQQVRJT05TLCBybmcpOwogICAgaG9iYnkgPSBwaWNrKE5PUk1BTF9IT0JCSUVTLCBybmcpOwogIH0KCiAgY29uc3QgY29tbWVudCA9IHBpY2soQ09NTUVOVFNfQllfQVJDSEVUWVBFW2FyY2hldHlwZV0sIHJuZyk7CiAgY29uc3QgZmFjZSA9IGdlbmVyYXRlRmFjZUdlbmVzKAogICAgYXJjaGV0eXBlLAogICAgYXJjaGV0eXBlID09PSAnam9zb3UnID8gJ2ZlbWFsZScgOiBnZW5kZXIsCiAgICBybmcsCiAgICBhcmNoZXR5cGUgPT09ICdqb3NvdScKICApOwoKICByZXR1cm4gewogICAgaWQ6IGBjYXJkXyR7Y2FyZFNlcSsrfV8ke2ZhY2Uuc2VlZH1gLAogICAgYXJjaGV0eXBlLAogICAgZ2VuZGVyLAogICAgbmFtZSwKICAgIGFnZSwKICAgIG9jY3VwYXRpb24sCiAgICBob2JieSwKICAgIGNvbW1lbnQsCiAgICBjb3JyZWN0RGlyZWN0aW9uOiBnZXRDb3JyZWN0RGlyZWN0aW9uKGFyY2hldHlwZSksCiAgICBmYWNlLAogIH07Cn0KCmV4cG9ydCBmdW5jdGlvbiBsb2FkQmVzdFJlY29yZCgpOiBCZXN0UmVjb3JkIHwgbnVsbCB7CiAgdHJ5IHsKICAgIGlmICh0eXBlb2Ygd2luZG93ID09PSAndW5kZWZpbmVkJyB8fCAhd2luZG93LmxvY2FsU3RvcmFnZSkgcmV0dXJuIG51bGw7CiAgICBjb25zdCByYXcgPSB3aW5kb3cubG9jYWxTdG9yYWdlLmdldEl0ZW0oQkVTVF9SRUNPUkRfU1RPUkFHRV9LRVkpOwogICAgaWYgKCFyYXcpIHJldHVybiBudWxsOwogICAgY29uc3QgcGFyc2VkID0gSlNPTi5wYXJzZShyYXcpIGFzIFBhcnRpYWw8QmVzdFJlY29yZD47CiAgICBpZiAoCiAgICAgIHR5cGVvZiBwYXJzZWQuaGlnaFNjb3JlID09PSAnbnVtYmVyJyAmJgogICAgICB0eXBlb2YgcGFyc2VkLnJhbmtJZCA9PT0gJ3N0cmluZycgJiYKICAgICAgdHlwZW9mIHBhcnNlZC5yYW5rVGl0bGUgPT09ICdzdHJpbmcnCiAgICApIHsKICAgICAgcmV0dXJuIHsKICAgICAgICBoaWdoU2NvcmU6IHBhcnNlZC5oaWdoU2NvcmUsCiAgICAgICAgcmFua0lkOiBwYXJzZWQucmFua0lkIGFzIEJlc3RSZWNvcmRbJ3JhbmtJZCddLAogICAgICAgIHJhbmtUaXRsZTogcGFyc2VkLnJhbmtUaXRsZSwKICAgICAgfTsKICAgIH0KICAgIHJldHVybiBudWxsOwogIH0gY2F0Y2ggewogICAgcmV0dXJuIG51bGw7CiAgfQp9CgpleHBvcnQgZnVuY3Rpb24gc2F2ZUJlc3RSZWNvcmRJZkhpZ2hlcihzY29yZTogbnVtYmVyKTogewogIHJlY29yZDogQmVzdFJlY29yZDsKICBpc05ld1JlY29yZDogYm9vbGVhbjsKfSB7CiAgY29uc3QgcmFuayA9IGdldFJhbmtGb3JTY29yZShzY29yZSk7CiAgY29uc3QgZXhpc3RpbmcgPSBsb2FkQmVzdFJlY29yZCgpOwogIGNvbnN0IGlzTmV3UmVjb3JkID0gIWV4aXN0aW5nIHx8IHNjb3JlID4gZXhpc3RpbmcuaGlnaFNjb3JlOwogIGNvbnN0IHJlY29yZDogQmVzdFJlY29yZCA9IGlzTmV3UmVjb3JkCiAgICA/IHsgaGlnaFNjb3JlOiBzY29yZSwgcmFua0lkOiByYW5rLmlkLCByYW5rVGl0bGU6IHJhbmsudGl0bGUgfQogICAgOiBleGlzdGluZzsKCiAgaWYgKGlzTmV3UmVjb3JkKSB7CiAgICB0cnkgewogICAgICBpZiAodHlwZW9mIHdpbmRvdyAhPT0gJ3VuZGVmaW5lZCcgJiYgd2luZG93LmxvY2FsU3RvcmFnZSkgewogICAgICAgIHdpbmRvdy5sb2NhbFN0b3JhZ2Uuc2V0SXRlbShCRVNUX1JFQ09SRF9TVE9SQUdFX0tFWSwgSlNPTi5zdHJpbmdpZnkocmVjb3JkKSk7CiAgICAgIH0KICAgIH0gY2F0Y2ggewogICAgICAvLyBpZ25vcmUgc3RvcmFnZSBlcnJvcnMKICAgIH0KICB9CiAgcmV0dXJuIHsgcmVjb3JkLCBpc05ld1JlY29yZCB9Owp9Cg==
+import {
+  CAT_HOBBIES,
+  CAT_NAMES,
+  CAT_OCCUPATIONS,
+  COMMENTS_BY_ARCHETYPE,
+  COMMENTARY_LINES,
+  FAMILY_NAMES,
+  FEMALE_GIVEN_NAMES,
+  GEM_OCCUPATIONS,
+  GOLD_HOBBIES,
+  GOLD_OCCUPATIONS,
+  NORMAL_HOBBIES,
+  NORMAL_OCCUPATIONS,
+  RANKS,
+  UGLY_HOBBIES,
+  UGLY_OCCUPATIONS,
+} from './data';
+import {
+  Archetype,
+  BestRecord,
+  CommentaryScene,
+  FaceGenes,
+  Gender,
+  JudgeInput,
+  JudgeResult,
+  ProfileCard,
+  RankInfo,
+  SwipeDirection,
+} from './types';
+
+export const GAME_DURATION_SEC = 60;
+export const MAX_HEARTS = 3;
+export const MISS_TIME_PENALTY_SEC = 3;
+export const GOLD_TIME_BONUS_SEC = 3;
+export const GOLD_BASE_POINTS = 1000;
+export const NORMAL_BASE_POINTS = 100;
+export const MAX_SPEED_BONUS = 50;
+export const FEVER_DURATION_SEC = 5;
+export const FEVER_COMBO_STEP = 10;
+export const BEST_RECORD_STORAGE_KEY = 'busaiku_swipe_best_v1';
+
+export type Rng = () => number;
+
+export function getCorrectDirection(archetype: Archetype): SwipeDirection {
+  switch (archetype) {
+    case 'ugly':
+    case 'mine':
+    case 'josou':
+      return 'left';
+    case 'attractive':
+    case 'gem':
+    case 'gold':
+    case 'cat':
+      return 'right';
+  }
+}
+
+/**
+ * Returns archetype spawn weights summing to 100.
+ * As time elapses (progress 0 -> 1), mine and gem increase while ugly and attractive decrease.
+ */
+export function getArchetypeWeights(elapsedSec: number): Record<Archetype, number> {
+  const progress = Math.max(0, Math.min(1, elapsedSec / GAME_DURATION_SEC));
+  // Start: ugly 28, attractive 28, mine 17, gem 16, gold 3, cat 3, josou 5 (sum 100)
+  // End:   ugly 20, attractive 20, mine 25, gem 24, gold 3, cat 3, josou 5 (sum 100)
+  const shift = 8 * progress;
+  return {
+    ugly: 28 - shift,
+    attractive: 28 - shift,
+    mine: 17 + shift,
+    gem: 16 + shift,
+    gold: 3,
+    cat: 3,
+    josou: 5,
+  };
+}
+
+export function pickArchetype(elapsedSec: number, rng: Rng = Math.random): Archetype {
+  const weights = getArchetypeWeights(elapsedSec);
+  const roll = rng() * 100;
+  let acc = 0;
+  const order: Archetype[] = ['ugly', 'attractive', 'mine', 'gem', 'gold', 'cat', 'josou'];
+  for (const key of order) {
+    acc += weights[key];
+    if (roll < acc) return key;
+  }
+  return 'attractive';
+}
+
+export function getComboMultiplier(combo: number): number {
+  if (combo <= 0) return 1.0;
+  const steps = Math.floor(combo / 10);
+  return Math.min(3.0, 1.0 + steps * 0.5);
+}
+
+export function calculateSpeedBonus(decisionMs: number): number {
+  if (decisionMs <= 700) return MAX_SPEED_BONUS;
+  if (decisionMs >= 3700) return 0;
+  const ratio = 1 - (decisionMs - 700) / 3000;
+  return Math.round(MAX_SPEED_BONUS * Math.max(0, Math.min(1, ratio)));
+}
+
+export function getCommentaryScene(
+  archetype: Archetype,
+  isCorrect: boolean,
+  feverTriggered: boolean
+): CommentaryScene {
+  if (isCorrect && feverTriggered && archetype !== 'gold') {
+    return 'fever_start';
+  }
+  const prefix = isCorrect ? 'correct' : 'miss';
+  return `${prefix}_${archetype}` as CommentaryScene;
+}
+
+export function evaluateDecision(input: JudgeInput): JudgeResult {
+  const {
+    card,
+    direction,
+    decisionMs,
+    currentScore,
+    currentCombo,
+    maxCombo,
+    hearts,
+    timeLeft,
+    feverRemaining,
+  } = input;
+
+  const isCorrect = direction === card.correctDirection;
+
+  if (isCorrect) {
+    const newCombo = currentCombo + 1;
+    const newMaxCombo = Math.max(maxCombo, newCombo);
+    const feverTriggered = newCombo > 0 && newCombo % FEVER_COMBO_STEP === 0;
+    const newFeverRemaining = feverTriggered ? FEVER_DURATION_SEC : feverRemaining;
+    const isFeverActive = feverTriggered || feverRemaining > 0;
+    const feverMultiplier = isFeverActive ? 2 : 1;
+    const comboMultiplier = getComboMultiplier(newCombo);
+
+    let basePoints = 0;
+    let speedBonus = 0;
+    let pointsEarned = 0;
+    let timeDelta = 0;
+
+    if (card.archetype === 'gold') {
+      basePoints = GOLD_BASE_POINTS;
+      speedBonus = calculateSpeedBonus(decisionMs);
+      pointsEarned = Math.round((basePoints + speedBonus) * feverMultiplier);
+      timeDelta = GOLD_TIME_BONUS_SEC;
+    } else {
+      basePoints = Math.round(NORMAL_BASE_POINTS * comboMultiplier);
+      speedBonus = calculateSpeedBonus(decisionMs);
+      pointsEarned = Math.round((basePoints + speedBonus) * feverMultiplier);
+    }
+
+    const newTimeLeft = Math.max(0, timeLeft + timeDelta);
+    const commentaryScene = getCommentaryScene(card.archetype, true, feverTriggered);
+
+    return {
+      isCorrect: true,
+      pointsEarned,
+      basePoints,
+      speedBonus,
+      comboMultiplier,
+      feverMultiplier,
+      newScore: currentScore + pointsEarned,
+      newCombo,
+      newMaxCombo,
+      newHearts: hearts,
+      newTimeLeft,
+      timeDelta,
+      feverTriggered,
+      newFeverRemaining,
+      commentaryScene,
+      isGameOver: false,
+      gameOverReason: null,
+    };
+  }
+
+  // Miss path
+  const newHearts = Math.max(0, hearts - 1);
+  const newTimeLeft = Math.max(0, timeLeft - MISS_TIME_PENALTY_SEC);
+  const isGameOver = newHearts <= 0 || newTimeLeft <= 0;
+  const gameOverReason =
+    newHearts <= 0 ? 'hearts' : newTimeLeft <= 0 ? 'timeup' : null;
+  const commentaryScene = getCommentaryScene(card.archetype, false, false);
+
+  return {
+    isCorrect: false,
+    pointsEarned: 0,
+    basePoints: 0,
+    speedBonus: 0,
+    comboMultiplier: 1.0,
+    feverMultiplier: 1,
+    newScore: currentScore,
+    newCombo: 0,
+    newMaxCombo: maxCombo,
+    newHearts,
+    newTimeLeft,
+    timeDelta: -MISS_TIME_PENALTY_SEC,
+    feverTriggered: false,
+    newFeverRemaining: feverRemaining,
+    commentaryScene,
+    isGameOver,
+    gameOverReason,
+  };
+}
+
+export function getRankForScore(score: number): RankInfo {
+  for (const rank of RANKS) {
+    if (score >= rank.minScore) return rank;
+  }
+  return RANKS[RANKS.length - 1];
+}
+
+export function buildXShareText(score: number, rank: RankInfo): string {
+  const formattedScore = score.toLocaleString('ja-JP');
+  const full = `『ブサイク・スワイプ』で${formattedScore}点！ランク${rank.id}「${rank.title}」を獲得！地雷を避けて逸材を探せ #ブサイクスワイプ`;
+  if (full.length <= 100) return full;
+  return `『ブサイク・スワイプ』${formattedScore}点！ランク${rank.id}「${rank.title}」 #ブサイクスワイプ`.slice(0, 100);
+}
+
+export function buildXShareUrl(score: number, rank: RankInfo): string {
+  const text = buildXShareText(score, rank);
+  return `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+}
+
+function pick<T>(arr: readonly T[], rng: Rng): T {
+  return arr[Math.floor(rng() * arr.length) % arr.length];
+}
+
+export function pickCommentary(
+  scene: CommentaryScene,
+  rng: Rng = Math.random,
+  avoid?: string
+): string {
+  const pool = COMMENTARY_LINES[scene];
+  if (pool.length <= 1) return pool[0];
+  let choice = pick(pool, rng);
+  if (avoid && choice === avoid) {
+    choice = pool[(pool.indexOf(choice) + 1) % pool.length];
+  }
+  return choice;
+}
+
+export function generateFaceGenes(
+  archetype: Archetype,
+  gender: Gender,
+  rng: Rng = Math.random,
+  isJosou = false
+): FaceGenes {
+  const visualTier =
+    archetype === 'gold'
+      ? 'gold'
+      : archetype === 'cat'
+        ? 'cat'
+        : archetype === 'ugly' || archetype === 'gem'
+          ? 'ugly'
+          : 'attractive';
+
+  const rInt = (n: number) => Math.floor(rng() * n);
+  return {
+    seed: Math.floor(rng() * 1_000_000),
+    archetype,
+    gender,
+    visualTier,
+    skinIdx: rInt(6),
+    hairStyleIdx: rInt(8),
+    hairColorIdx: rInt(7),
+    eyeIdx: rInt(7),
+    browIdx: rInt(6),
+    noseIdx: rInt(5),
+    mouthIdx: rInt(7),
+    headShapeIdx: rInt(5),
+    accessoryIdx: rInt(8),
+    outfitColorIdx: rInt(8),
+    bgIdx: rInt(6),
+    catCoatIdx: rInt(6),
+    catCollarIdx: rInt(5),
+    isJosou,
+  };
+}
+
+let cardSeq = 1;
+
+export function generateProfileCard(
+  elapsedSec: number,
+  rng: Rng = Math.random,
+  forcedArchetype?: Archetype,
+  avoidNames?: ReadonlySet<string>
+): ProfileCard {
+  const archetype = forcedArchetype ?? pickArchetype(elapsedSec, rng);
+  // Male-player premise: human cards are women, except the rare josou
+  // (cross-dressing man) dud. Josou faces are drawn as female.
+  const gender: Gender =
+    archetype === 'cat' ? 'cat' : archetype === 'josou' ? 'male' : 'female';
+
+  // Avoid repeating the same full name back-to-back within a run.
+  let name = '';
+  for (let attempt = 0; attempt < 6; attempt++) {
+    if (archetype === 'cat') {
+      name = pick(CAT_NAMES, rng);
+    } else {
+      const family = pick(FAMILY_NAMES, rng);
+      const given = pick(FEMALE_GIVEN_NAMES, rng);
+      name = `${family} ${given}`;
+    }
+    if (!avoidNames || !avoidNames.has(name)) break;
+  }
+
+  const age = 20 + Math.floor(rng() * 20); // 20..39 inclusive
+
+  let occupation: string;
+  let hobby: string;
+  if (archetype === 'cat') {
+    occupation = pick(CAT_OCCUPATIONS, rng);
+    hobby = pick(CAT_HOBBIES, rng);
+  } else if (archetype === 'gold') {
+    occupation = pick(GOLD_OCCUPATIONS, rng);
+    hobby = pick(GOLD_HOBBIES, rng);
+  } else if (archetype === 'ugly') {
+    occupation = pick(UGLY_OCCUPATIONS, rng);
+    hobby = pick(UGLY_HOBBIES, rng);
+  } else if (archetype === 'gem') {
+    occupation = pick(GEM_OCCUPATIONS, rng);
+    hobby = pick(NORMAL_HOBBIES, rng);
+  } else {
+    // attractive & mine share normal occupations & hobbies so player reads one-liner
+    occupation = pick(NORMAL_OCCUPATIONS, rng);
+    hobby = pick(NORMAL_HOBBIES, rng);
+  }
+
+  const comment = pick(COMMENTS_BY_ARCHETYPE[archetype], rng);
+  const face = generateFaceGenes(
+    archetype,
+    archetype === 'josou' ? 'female' : gender,
+    rng,
+    archetype === 'josou'
+  );
+
+  return {
+    id: `card_${cardSeq++}_${face.seed}`,
+    archetype,
+    gender,
+    name,
+    age,
+    occupation,
+    hobby,
+    comment,
+    correctDirection: getCorrectDirection(archetype),
+    face,
+  };
+}
+
+export function loadBestRecord(): BestRecord | null {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return null;
+    const raw = window.localStorage.getItem(BEST_RECORD_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<BestRecord>;
+    if (
+      typeof parsed.highScore === 'number' &&
+      typeof parsed.rankId === 'string' &&
+      typeof parsed.rankTitle === 'string'
+    ) {
+      return {
+        highScore: parsed.highScore,
+        rankId: parsed.rankId as BestRecord['rankId'],
+        rankTitle: parsed.rankTitle,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveBestRecordIfHigher(score: number): {
+  record: BestRecord;
+  isNewRecord: boolean;
+} {
+  const rank = getRankForScore(score);
+  const existing = loadBestRecord();
+  const isNewRecord = !existing || score > existing.highScore;
+  const record: BestRecord = isNewRecord
+    ? { highScore: score, rankId: rank.id, rankTitle: rank.title }
+    : existing;
+
+  if (isNewRecord) {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.setItem(BEST_RECORD_STORAGE_KEY, JSON.stringify(record));
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }
+  return { record, isNewRecord };
+}
