@@ -148,7 +148,7 @@ export function SwipeCard({
     >
       {/* Portrait area */}
       <div
-        className={`relative flex-1 min-h-[168px] flex items-center justify-center overflow-hidden ${
+        className={`relative flex-1 min-h-[216px] flex items-center justify-center overflow-hidden ${
           isGold
             ? 'bg-gradient-to-b from-amber-100 to-amber-50'
             : isCat
@@ -158,9 +158,9 @@ export function SwipeCard({
       >
         <PixelPortrait
           genes={card.face}
-          size={192}
+          size={384}
           label={`${card.name}のドット絵プロフィール画像`}
-          className="w-[180px] h-[180px] sm:w-[208px] sm:h-[208px] rounded-2xl shadow-sm border border-black/5"
+          className="w-[216px] h-[216px] sm:w-[248px] sm:h-[248px] rounded-2xl shadow-sm border border-black/5"
         />
 
         {/* Dynamic LIKE Stamp */}
