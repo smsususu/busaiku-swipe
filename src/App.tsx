@@ -261,6 +261,7 @@ export default function App() {
           result.feverTriggered ||
           currentCard.archetype === 'gold' ||
           currentCard.archetype === 'mine' ||
+          currentCard.archetype === 'josou' ||
           currentCard.archetype === 'gem';
         setCommentaryTone(isGreat ? 'great' : 'good');
 
@@ -272,6 +273,8 @@ export default function App() {
         } else if (currentCard.archetype === 'cat') {
           sound.playCatLike();
         } else if (currentCard.archetype === 'mine') {
+          sound.playCorrectMine();
+        } else if (currentCard.archetype === 'josou') {
           sound.playCorrectMine();
         } else if (currentCard.archetype === 'gem') {
           sound.playCorrectGem();
@@ -561,7 +564,7 @@ export default function App() {
 
               {/* Center Swipe Card Stack Area */}
               <div className="relative flex-1 min-h-0 w-full px-4 py-2 flex items-center justify-center">
-                <div className="relative w-full h-full max-h-[490px]">
+                <div className="relative w-full h-full max-h-[548px]">
                   {/* Back peeking card */}
                   <SwipeCard
                     key={cards[1].id}
@@ -665,7 +668,7 @@ export default function App() {
         <aside className="hidden lg:flex flex-col gap-4 w-[260px] shrink-0">
           <div className="rounded-3xl bg-white/90 border border-[#E6DCD7] p-5 shadow-xs">
             <h2 className="font-pixel text-sm font-extrabold text-[#1C1917] tracking-wider mb-3">
-              登場キャラ6タイプ
+              登場キャラ7タイプ
             </h2>
             <ul className="space-y-2.5 text-[12.5px] font-bold text-[#44403C]">
               <li>
@@ -711,6 +714,15 @@ export default function App() {
                 </div>
                 <p className="text-[11px] font-medium text-[#78716C]">
                   +1000点＆残り時間+3秒のSSR
+                </p>
+              </li>
+              <li>
+                <div className="flex items-center justify-between">
+                  <span className="text-purple-700">女装男子（はずれ）</span>
+                  <span className="text-slate-600">← 弾く</span>
+                </div>
+                <p className="text-[11px] font-medium text-[#78716C]">
+                  見た目は女性、中身は男。一言と喉仏でバレる
                 </p>
               </li>
               <li>
