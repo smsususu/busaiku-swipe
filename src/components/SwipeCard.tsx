@@ -10,7 +10,11 @@ interface SwipeCardProps {
   disabled?: boolean;
 }
 
-const SWIPE_THRESHOLD_PX = 82;
+const SWIPE_THRESHOLD_PX = 64;
+// A quick flick (short distance but fast) also counts as a swipe, so the
+// card responds to natural thumb flicks on phones, not only long drags.
+const FLICK_MIN_DISTANCE_PX = 24;
+const FLICK_MIN_VELOCITY_PX_PER_MS = 0.45;
 
 export function SwipeCard({
   card,
@@ -21,18 +25,34 @@ export function SwipeCard({
 }: SwipeCardProps) {
   const [drag, setDrag] = useState({ x: 0, y: 0, active: false });
   const startRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+  // Drag state is mirrored in refs so fast flicks never hit a stale
+  // React-state closure between pointerdown and the first pointermove.
+  const draggingRef = useRef(false);
+  const samplesRef = useRef<{ t: number; x: number }[]>([]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isTop || disabled || exitDirection) return;
     startRef.current = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
-    e.currentTarget.setPointerCapture(e.pointerId);
+    draggingRef.current = true;
+    samplesRef.current = [{ t: performance.now(), x: e.clientX }];
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // capture is best-effort; handlers on the element still receive events
+    }
     setDrag({ x: 0, y: 0, active: true });
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!startRef.current || !drag.active || exitDirection) return;
+    if (!startRef.current || !draggingRef.current || exitDirection) return;
     const dx = e.clientX - startRef.current.x;
     const dy = (e.clientY - startRef.current.y) * 0.25;
+    const now = performance.now();
+    samplesRef.current.push({ t: now, x: e.clientX });
+    // Keep roughly the last 120ms of movement for flick velocity.
+    while (samplesRef.current.length > 2 && now - samplesRef.current[0].t > 120) {
+      samplesRef.current.shift();
+    }
     setDrag({ x: dx, y: dy, active: true });
   };
 
@@ -45,8 +65,26 @@ export function SwipeCard({
       // ignore if already released
     }
     startRef.current = null;
+    draggingRef.current = false;
 
-    if (Math.abs(dx) >= SWIPE_THRESHOLD_PX) {
+    // Flick velocity from the recent movement samples (px per ms).
+    let velocity = 0;
+    const samples = samplesRef.current;
+    if (samples.length >= 2) {
+      const first = samples[0];
+      const dt = performance.now() - first.t;
+      if (dt > 0) velocity = (e.clientX - first.x) / dt;
+    }
+    samplesRef.current = [];
+
+    const isDragSwipe = Math.abs(dx) >= SWIPE_THRESHOLD_PX;
+    const isFlick =
+      Math.abs(dx) >= FLICK_MIN_DISTANCE_PX &&
+      Math.abs(velocity) >= FLICK_MIN_VELOCITY_PX_PER_MS &&
+      Math.sign(velocity) === Math.sign(dx);
+
+    if (isDragSwipe || isFlick) {
+      setDrag({ x: 0, y: 0, active: false });
       onSwipe(dx > 0 ? 'right' : 'left');
     } else {
       setDrag({ x: 0, y: 0, active: false });
