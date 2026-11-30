@@ -4,7 +4,8 @@ export type Archetype =
   | 'mine'
   | 'gem'
   | 'gold'
-  | 'cat';
+  | 'cat'
+  | 'josou';
 
 export type SwipeDirection = 'left' | 'right';
 
@@ -42,6 +43,8 @@ export interface FaceGenes {
   bgIdx: number;
   catCoatIdx: number;
   catCollarIdx: number;
+  /** Cross-dressing man (josou archetype): drawn as a woman, with subtle tells. */
+  isJosou?: boolean;
 }
 
 export interface ProfileCard {
@@ -65,6 +68,8 @@ export type CommentaryScene =
   | 'correct_gem'
   | 'correct_gold'
   | 'correct_cat'
+  | 'correct_josou'
+  | 'miss_josou'
   | 'miss_ugly'
   | 'miss_attractive'
   | 'miss_mine'
