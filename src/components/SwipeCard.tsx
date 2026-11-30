@@ -14,7 +14,7 @@ const SWIPE_THRESHOLD_PX = 64;
 // A quick flick (short distance but fast) also counts as a swipe, so the
 // card responds to natural thumb flicks on phones, not only long drags.
 const FLICK_MIN_DISTANCE_PX = 24;
-const FLICK_MIN_VELOCITY_PX_PER_MS = 0.45;
+const FLICK_MIN_VELOCITY_PX_PER_MS = 0.3;
 
 export function SwipeCard({
   card,
