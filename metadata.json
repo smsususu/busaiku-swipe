@@ -1,0 +1,6 @@
+{
+  "name": "ブサイク・スワイプ",
+  "description": "ドット絵プロフィールを60秒で瞬時に見抜く、マッチングアプリ風スコアアタックゲーム。見た目と一言コメントのギャップから地雷を避け、隠れ逸材を探し出せ。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
