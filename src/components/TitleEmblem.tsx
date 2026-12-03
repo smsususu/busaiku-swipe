@@ -7,16 +7,7 @@ export function TitleEmblem() {
         role="img"
         aria-label="ブサイク・スワイプ"
       >
-        {/* Crisp layered card-stack emblem behind title */}
-        <rect
-          x="18"
-          y="16"
-          width="324"
-          height="78"
-          rx="18"
-          fill="#FFE4E6"
-          transform="rotate(-2 180 55)"
-        />
+        {/* Single clean card behind the title */}
         <rect
           x="18"
           y="16"
