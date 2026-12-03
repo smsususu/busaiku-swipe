@@ -6,6 +6,7 @@ import { ResultScreen } from './components/ResultScreen';
 import { SwipeCard } from './components/SwipeCard';
 import { TitleScreen } from './components/TitleScreen';
 import {
+  emptyIncidents,
   evaluateDecision,
   GAME_DURATION_SEC,
   generateProfileCard,
@@ -79,6 +80,10 @@ export default function App() {
   const lastTickSecRef = useRef(GAME_DURATION_SEC);
   const popupSeqRef = useRef(1);
   const recentNamesRef = useRef<string[]>([]);
+  const recentCommentsRef = useRef<string[]>([]);
+  const generatedCountRef = useRef(0);
+  const rescueRef = useRef(false);
+  const incidentsRef = useRef(emptyIncidents());
   const exitTimeoutRef = useRef<number | null>(null);
   const shakeTimeoutRef = useRef<number | null>(null);
 
@@ -92,15 +97,29 @@ export default function App() {
     document.body.dataset.state = phase;
   }, [phase]);
 
-  // Generate a card whose name differs from the last few cards in this run.
-  const nextCard = useCallback((elapsed: number) => {
+  // Generate the next card. The first 3 cards of a run (and a forced
+  // "rescue" card right after a miss) are plain ugly/attractive cards so
+  // the player can learn (or recover) before special archetypes hit.
+  const nextCard = useCallback((elapsed: number, forceSafe = false) => {
+    const safe = forceSafe || generatedCountRef.current < 3;
+    const forced = safe
+      ? Math.random() < 0.5
+        ? ('ugly' as const)
+        : ('attractive' as const)
+      : undefined;
     const card = generateProfileCard(
       elapsed,
       Math.random,
-      undefined,
-      new Set(recentNamesRef.current)
+      forced,
+      new Set(recentNamesRef.current),
+      new Set(recentCommentsRef.current)
     );
     recentNamesRef.current = [...recentNamesRef.current.slice(-5), card.name];
+    recentCommentsRef.current = [
+      ...recentCommentsRef.current.slice(-11),
+      card.comment,
+    ];
+    generatedCountRef.current += 1;
     return card;
   }, []);
 
@@ -138,6 +157,7 @@ export default function App() {
       matchedCount: matchedRef.current,
       gameOverReason: reason,
       isNewRecord,
+      incidents: { ...incidentsRef.current },
     });
     setPhase('gameover');
   }, []);
@@ -182,6 +202,10 @@ export default function App() {
     setExitDirection(null);
     setRunStats(null);
     recentNamesRef.current = [];
+    recentCommentsRef.current = [];
+    generatedCountRef.current = 0;
+    rescueRef.current = false;
+    incidentsRef.current = emptyIncidents();
     setCards([nextCard(0), nextCard(0)]);
 
     phaseRef.current = 'playing';
@@ -255,6 +279,17 @@ export default function App() {
         } else {
           matchedRef.current += 1;
         }
+      }
+
+      // Track share-worthy incidents and arm the rescue card on a miss.
+      if (result.isCorrect) {
+        if (currentCard.archetype === 'josou') incidentsRef.current.josouSpotted += 1;
+        if (currentCard.archetype === 'gold') incidentsRef.current.goldMatched += 1;
+      } else {
+        rescueRef.current = true;
+        if (currentCard.archetype === 'josou') incidentsRef.current.josouFooled += 1;
+        else if (currentCard.archetype === 'cat') incidentsRef.current.catRejected += 1;
+        else if (currentCard.archetype === 'mine') incidentsRef.current.mineFooled += 1;
       }
 
       scoreRef.current = result.newScore;
@@ -354,10 +389,16 @@ export default function App() {
         return;
       }
 
-      // Advance deck after card flies out
+      // Advance deck after card flies out. After a miss, the very next
+      // card is a plain rescue card so the player can recover.
       exitTimeoutRef.current = window.setTimeout(() => {
         const elapsed = Math.max(0, GAME_DURATION_SEC - timeLeftRef.current);
-        setCards((prev) => [prev[1], nextCard(elapsed)]);
+        if (rescueRef.current) {
+          rescueRef.current = false;
+          setCards([nextCard(elapsed, true), nextCard(elapsed)]);
+        } else {
+          setCards((prev) => [prev[1], nextCard(elapsed)]);
+        }
         setExitDirection(null);
         cardShownAtRef.current = performance.now();
         animatingRef.current = false;
