@@ -6,9 +6,11 @@ import {
   RANKS,
 } from './data';
 import {
+  buildIncidentLine,
   buildXShareText,
   buildXShareUrl,
   calculateSpeedBonus,
+  emptyIncidents,
   evaluateDecision,
   FEVER_DURATION_SEC,
   GAME_DURATION_SEC,
@@ -230,4 +232,38 @@ test('ranks and X share text meet exact titles and <=100 character limit', () =>
     const url = buildXShareUrl(99999, rank);
     assert.ok(url.startsWith('https://twitter.com/intent/tweet?text='));
   }
+});
+
+test('incident line picks the most share-worthy event of the run', () => {
+  assert.equal(buildIncidentLine(emptyIncidents()), null);
+  assert.equal(
+    buildIncidentLine({ ...emptyIncidents(), josouFooled: 3 }),
+    '女装男子に3回引っかかった'
+  );
+  assert.equal(
+    buildIncidentLine({ ...emptyIncidents(), josouSpotted: 2, catRejected: 1 }),
+    '女装男子を2人見抜いた'
+  );
+  assert.equal(
+    buildIncidentLine({ ...emptyIncidents(), catRejected: 1 }),
+    'ネコを弾いて実況を激怒させた'
+  );
+  assert.equal(
+    buildIncidentLine({ ...emptyIncidents(), mineFooled: 2 }),
+    '地雷に2回引っかかった'
+  );
+  const rank = getRankForScore(5000);
+  const text = buildXShareText(5000, rank, '女装男子に3回引っかかった');
+  assert.ok(text.includes('女装男子に3回引っかかった'));
+  assert.ok(text.length <= 100);
+});
+
+test('generator avoids comments listed in the avoid set', () => {
+  const rng = makeSeededRng(7);
+  const all = new Set(COMMENTS_BY_ARCHETYPE.attractive);
+  const first = generateProfileCard(10, rng, 'attractive');
+  all.delete(first.comment);
+  // Avoid every attractive comment except one: generator must land on it.
+  const card = generateProfileCard(10, rng, 'attractive', undefined, all);
+  assert.equal(card.comment, first.comment);
 });
