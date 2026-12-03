@@ -25,6 +25,7 @@ import {
   JudgeResult,
   ProfileCard,
   RankInfo,
+  RunIncidents,
   SwipeDirection,
 } from './types';
 
@@ -61,17 +62,18 @@ export function getCorrectDirection(archetype: Archetype): SwipeDirection {
  */
 export function getArchetypeWeights(elapsedSec: number): Record<Archetype, number> {
   const progress = Math.max(0, Math.min(1, elapsedSec / GAME_DURATION_SEC));
+  // Difficulty curve: special archetypes (mine/gem/josou) rise from 38% to
+  // 58% over the run while plain ugly/attractive fall away.
   // Start: ugly 28, attractive 28, mine 17, gem 16, gold 3, cat 3, josou 5 (sum 100)
-  // End:   ugly 20, attractive 20, mine 25, gem 24, gold 3, cat 3, josou 5 (sum 100)
-  const shift = 8 * progress;
+  // End:   ugly 18, attractive 18, mine 26, gem 24, gold 3, cat 3, josou 8 (sum 100)
   return {
-    ugly: 28 - shift,
-    attractive: 28 - shift,
-    mine: 17 + shift,
-    gem: 16 + shift,
+    ugly: 28 - 10 * progress,
+    attractive: 28 - 10 * progress,
+    mine: 17 + 9 * progress,
+    gem: 16 + 8 * progress,
     gold: 3,
     cat: 3,
-    josou: 5,
+    josou: 5 + 3 * progress,
   };
 }
 
@@ -212,15 +214,54 @@ export function getRankForScore(score: number): RankInfo {
   return RANKS[RANKS.length - 1];
 }
 
-export function buildXShareText(score: number, rank: RankInfo): string {
+export function emptyIncidents(): RunIncidents {
+  return {
+    josouFooled: 0,
+    josouSpotted: 0,
+    catRejected: 0,
+    mineFooled: 0,
+    goldMatched: 0,
+  };
+}
+
+/**
+ * Picks the single most share-worthy incident of the run, or null when
+ * nothing notable happened.
+ */
+export function buildIncidentLine(inc: RunIncidents): string | null {
+  if (inc.josouFooled >= 2) return `女装男子に${inc.josouFooled}回引っかかった`;
+  if (inc.josouSpotted >= 2) return `女装男子を${inc.josouSpotted}人見抜いた`;
+  if (inc.catRejected >= 1)
+    return inc.catRejected >= 2
+      ? `ネコを${inc.catRejected}回も弾いて実況を激怒させた`
+      : 'ネコを弾いて実況を激怒させた';
+  if (inc.mineFooled >= 2) return `地雷に${inc.mineFooled}回引っかかった`;
+  if (inc.goldMatched >= 2) return `黄金キャラを${inc.goldMatched}人引き当てた`;
+  if (inc.josouFooled === 1) return '女装男子に引っかかった';
+  return null;
+}
+
+export function buildXShareText(
+  score: number,
+  rank: RankInfo,
+  incident?: string | null
+): string {
   const formattedScore = score.toLocaleString('ja-JP');
+  if (incident) {
+    const withIncident = `『ブサイク・スワイプ』${incident}！スコア${formattedScore}点でランク${rank.id}「${rank.title}」 #ブサイクスワイプ`;
+    if (withIncident.length <= 100) return withIncident;
+  }
   const full = `『ブサイク・スワイプ』で${formattedScore}点！ランク${rank.id}「${rank.title}」を獲得！地雷を避けて逸材を探せ #ブサイクスワイプ`;
   if (full.length <= 100) return full;
   return `『ブサイク・スワイプ』${formattedScore}点！ランク${rank.id}「${rank.title}」 #ブサイクスワイプ`.slice(0, 100);
 }
 
-export function buildXShareUrl(score: number, rank: RankInfo): string {
-  const text = buildXShareText(score, rank);
+export function buildXShareUrl(
+  score: number,
+  rank: RankInfo,
+  incident?: string | null
+): string {
+  const text = buildXShareText(score, rank, incident);
   return `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
 }
 
@@ -286,7 +327,8 @@ export function generateProfileCard(
   elapsedSec: number,
   rng: Rng = Math.random,
   forcedArchetype?: Archetype,
-  avoidNames?: ReadonlySet<string>
+  avoidNames?: ReadonlySet<string>,
+  avoidComments?: ReadonlySet<string>
 ): ProfileCard {
   const archetype = forcedArchetype ?? pickArchetype(elapsedSec, rng);
   // Male-player premise: human cards are women, except the rare josou
@@ -329,7 +371,18 @@ export function generateProfileCard(
     hobby = pick(NORMAL_HOBBIES, rng);
   }
 
-  const comment = pick(COMMENTS_BY_ARCHETYPE[archetype], rng);
+  // Avoid repeating a one-liner that appeared recently in this run.
+  const commentPool = COMMENTS_BY_ARCHETYPE[archetype];
+  let comment = pick(commentPool, rng);
+  if (avoidComments && avoidComments.size > 0) {
+    for (let attempt = 0; attempt < 6 && avoidComments.has(comment); attempt++) {
+      comment = pick(commentPool, rng);
+    }
+    if (avoidComments.has(comment)) {
+      const fresh = commentPool.find((c) => !avoidComments.has(c));
+      if (fresh) comment = fresh;
+    }
+  }
   const face = generateFaceGenes(
     archetype,
     archetype === 'josou' ? 'female' : gender,
