@@ -110,6 +110,14 @@ export interface JudgeResult {
   gameOverReason: GameOverReason | null;
 }
 
+export interface RunIncidents {
+  josouFooled: number;
+  josouSpotted: number;
+  catRejected: number;
+  mineFooled: number;
+  goldMatched: number;
+}
+
 export interface RunStats {
   score: number;
   totalJudged: number;
@@ -119,6 +127,7 @@ export interface RunStats {
   matchedCount: number;
   gameOverReason: GameOverReason;
   isNewRecord: boolean;
+  incidents: RunIncidents;
 }
 
 export interface BestRecord {
