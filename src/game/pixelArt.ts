@@ -446,18 +446,21 @@ function drawAttractiveOrGoldPortrait(
     px(21, 9, '#FFE4E6');
   }
 
-  // Josou tells: faint beard shadow on the jaw, an Adam's apple and a
-  // slightly thicker neck — visible only if you look closely.
+  // Josou tells: a slate-blue beard shadow across the jaw and chin, plus
+  // a distinct Adam's apple. Subtle at a glance, clear when you look —
+  // spotting them is part of the game.
   if (genes.isJosou) {
-    for (let x = 12; x <= 19; x += 2) {
-      px(x, 21, 'rgba(87,83,78,0.5)');
-      px(x + 1, 22, 'rgba(87,83,78,0.4)');
+    for (let x = 11; x <= 20; x++) {
+      px(x, 21, 'rgba(71,85,105,0.65)');
+      if (x % 2 === 0) px(x, 22, 'rgba(71,85,105,0.55)');
+      if (x >= 13 && x <= 18) px(x, 20, 'rgba(71,85,105,0.45)');
     }
-    px(15, 20, 'rgba(87,83,78,0.45)');
-    px(16, 20, 'rgba(87,83,78,0.45)');
-    // Adam's apple on the neck
-    rect(15, 22, 2, 1, skinShade);
-    px(15, 23, skinShade);
+    px(12, 22, 'rgba(71,85,105,0.55)');
+    px(19, 22, 'rgba(71,85,105,0.55)');
+    // Adam's apple: a bump on the neck with a shadow under it
+    rect(14, 23, 4, 1, skinShade);
+    px(15, 24, skinShade);
+    px(16, 24, skinShade);
   }
 
   // Sparkles!
