@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RefreshCw, Trophy, Volume2, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
 import { generateFaceGenes } from '../game/rules';
 import { Archetype, BestRecord, FaceGenes } from '../game/types';
 import { PixelPortrait } from './PixelPortrait';
@@ -55,19 +55,12 @@ export function TitleScreen({
   onToggleMute,
   onStart,
 }: TitleScreenProps) {
-  const [samples, setSamples] = useState<SampleSlot[]>(() => createSampleFaces());
-
-  const handleShuffleSamples = () => {
-    setSamples(createSampleFaces());
-  };
+  const [samples] = useState<SampleSlot[]>(() => createSampleFaces());
 
   return (
-    <div className="relative h-full w-full flex flex-col justify-between px-5 py-4 sm:py-5 overflow-hidden">
-      {/* Top utility row */}
-      <div className="flex items-center justify-between shrink-0">
-        <span className="text-xs font-bold text-[#78716C]">
-          男性向け・架空ドット絵恋活スコアアタック
-        </span>
+    <div className="relative h-full w-full flex flex-col px-5 py-4 sm:py-5 overflow-hidden">
+      {/* Mute only, top-right */}
+      <div className="flex items-center justify-end shrink-0">
         <button
           type="button"
           onClick={onToggleMute}
@@ -78,109 +71,48 @@ export function TitleScreen({
         </button>
       </div>
 
-      {/* Main focal area */}
-      <div className="flex-1 flex flex-col items-center justify-center gap-4 min-h-0">
+      {/* Logo + one-line rule + faces */}
+      <div className="flex-1 flex flex-col items-center justify-center gap-5 min-h-0">
         <TitleEmblem />
 
-        {/* Interactive pixel-art face showcase */}
-        <div className="w-full max-w-[360px]">
-          <div className="flex items-center justify-between mb-1.5 px-1">
-            <span className="text-xs font-bold text-[#6B625D]">
-              毎回ランダム生成されるドット絵の顔
-            </span>
-            <button
-              type="button"
-              onClick={handleShuffleSamples}
-              aria-label="顔のサンプルをシャッフル"
-              className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 hover:text-rose-700 py-1 px-2 rounded-lg hover:bg-rose-50 transition-colors"
-            >
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span>別の顔</span>
-            </button>
-          </div>
-          <div className="grid grid-cols-4 gap-2">
-            {samples.map((slot) => (
-              <div
-                key={slot.genes.seed}
-                className={`rounded-2xl p-1.5 border flex flex-col items-center gap-1 ${
+        <p className="text-[13px] font-bold text-[#57534E] text-center leading-relaxed">
+          ダメな相手は左へ弾く、いい相手は右でいいね。
+          <br />
+          顔に騙されず、一言コメントで見抜く60秒勝負。
+        </p>
+
+        <div className="grid grid-cols-4 gap-2 w-full max-w-[320px]">
+          {samples.map((slot) => (
+            <div key={slot.genes.seed} className="flex flex-col items-center gap-1">
+              <PixelPortrait
+                genes={slot.genes}
+                size={192}
+                label={`${slot.caption}のドット絵サンプル`}
+                className={`w-full aspect-square rounded-2xl border ${
                   slot.archetype === 'gold'
-                    ? 'bg-amber-50 border-amber-300'
-                    : 'bg-white border-[#EAE2DE]'
+                    ? 'border-amber-300 bg-amber-50'
+                    : 'border-[#EAE2DE] bg-white'
                 }`}
-              >
-                <PixelPortrait
-                  genes={slot.genes}
-                  size={192}
-                  label={`${slot.caption}のドット絵サンプル`}
-                  className="w-full aspect-square rounded-xl"
-                />
-                <span className="text-[11px] font-bold text-[#57534E] whitespace-nowrap">
-                  {slot.caption}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 3-step How to Play */}
-        <div className="w-full max-w-[360px] bg-white rounded-2xl border border-[#EAE2DE] px-4 py-3 shadow-xs">
-          <h2 className="text-xs font-extrabold text-[#78716C] tracking-wider mb-2">
-            遊び方（3ステップ）
-          </h2>
-          <ol className="space-y-1.5 text-[13px] font-bold text-[#292524]">
-            <li className="flex items-start gap-2">
-              <span className="font-num text-xs font-extrabold text-rose-600 mt-0.5 shrink-0">
-                01.
-              </span>
-              <span>
-                ダメな相手は<strong className="text-slate-800">左へ弾く（✕）</strong>、いい相手は
-                <strong className="text-rose-600">右でいいね（♥）</strong>
-              </span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="font-num text-xs font-extrabold text-rose-600 mt-0.5 shrink-0">
-                02.
-              </span>
-              <span>
-                顔に騙されるな！<strong className="text-[#1C1917]">一言コメント</strong>で地雷・隠れ逸材・女装男子を見抜け
-              </span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="font-num text-xs font-extrabold text-rose-600 mt-0.5 shrink-0">
-                03.
-              </span>
-              <span>
-                10コンボで<strong className="text-amber-600">フィーバー2倍</strong>！ネコを弾くと実況が激怒するぞ
-              </span>
-            </li>
-          </ol>
-        </div>
-
-        {/* High Score Bar */}
-        <div
-          data-testid="title-best-record"
-          className="w-full max-w-[360px] flex items-center justify-between px-4 py-2.5 rounded-2xl bg-[#F5F0ED] border border-[#E6DCD7]"
-        >
-          <div className="flex items-center gap-2 text-xs font-bold text-[#57534E]">
-            <Trophy className="w-4 h-4 text-amber-600 shrink-0" />
-            <span>ハイスコア</span>
-          </div>
-          {bestRecord ? (
-            <div className="flex items-baseline gap-2">
-              <span className="font-num text-base font-extrabold text-[#1C1917]">
-                {bestRecord.highScore.toLocaleString('ja-JP')}点
-              </span>
-              <span className="text-xs font-extrabold text-rose-600">
-                ランク{bestRecord.rankId}「{bestRecord.rankTitle}」
+              />
+              <span className="text-[11px] font-bold text-[#78716C] whitespace-nowrap">
+                {slot.caption}
               </span>
             </div>
-          ) : (
-            <span className="text-xs font-bold text-[#78716C]">まだ記録なし</span>
-          )}
+          ))}
         </div>
+
+        {bestRecord && (
+          <p data-testid="title-best-record" className="text-xs font-bold text-[#78716C]">
+            ハイスコア{' '}
+            <span className="font-num text-sm font-extrabold text-[#1C1917]">
+              {bestRecord.highScore.toLocaleString('ja-JP')}点
+            </span>
+            （ランク{bestRecord.rankId}）
+          </p>
+        )}
       </div>
 
-      {/* Primary Start CTA + flat control hint */}
+      {/* Start */}
       <div className="shrink-0 w-full max-w-[360px] mx-auto flex flex-col items-center gap-2 pt-2">
         <button
           type="button"
@@ -190,8 +122,8 @@ export function TitleScreen({
         >
           スタート
         </button>
-        <p className="text-[11px] font-bold text-[#78716C] text-center whitespace-nowrap">
-          スワイプ / ボタン / キーボード ← → で判定 · Enter で開始
+        <p className="text-[11px] font-bold text-[#A8A29E] text-center whitespace-nowrap">
+          スワイプ / ボタン / キーボード ← → で判定
         </p>
       </div>
     </div>
