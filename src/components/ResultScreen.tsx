@@ -1,6 +1,6 @@
 import { RotateCcw, Share2 } from 'lucide-react';
 import { RANKS } from '../game/data';
-import { buildXShareUrl, getRankForScore } from '../game/rules';
+import { buildIncidentLine, buildXShareUrl, getRankForScore } from '../game/rules';
 import { BestRecord, RunStats } from '../game/types';
 
 interface ResultScreenProps {
@@ -36,7 +36,8 @@ export function ResultScreen({
     stats.totalJudged > 0
       ? Math.round((stats.correctCount / stats.totalJudged) * 100)
       : 0;
-  const xShareUrl = buildXShareUrl(stats.score, rank);
+  const incident = buildIncidentLine(stats.incidents);
+  const xShareUrl = buildXShareUrl(stats.score, rank, incident);
 
   return (
     <div
@@ -94,6 +95,15 @@ export function ResultScreen({
           <p className="text-[13px] font-bold text-[#44403C] bg-[#FAF7F5] rounded-xl px-3 py-2 w-full leading-snug">
             {rank.comment}
           </p>
+
+          {incident && (
+            <p
+              data-testid="result-incident"
+              className="rounded-full bg-rose-100 px-3 py-1 text-[11px] font-black text-rose-700"
+            >
+              今回の珍事件：{incident}
+            </p>
+          )}
 
           {nextRank && (
             <div className="w-full" data-testid="next-rank-hint">
